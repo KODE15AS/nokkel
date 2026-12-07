@@ -119,16 +119,16 @@ der sort nr. 3 og 4 satt.
 | IP | 10.10.0.18 på KODE15 (DHCP; reservasjon ikke lagt inn ennå) |
 | Firmware | 2.1.1 (oppdatert fra 1.7.99) |
 | Profil | `switch` (levert som `cover`) |
-| Sikring | Lokalt passord på (bruker `admin`, passord i `nokkel/.env` → Bitwarden), Shelly-AP av, Cloud av, Matter av |
+| Sikring | Shelly-AP av, Cloud av, Matter av. **Lokalt passord av** (Jørn 2026-12-07: ikke passord ennå) |
 | Nås fra | raven (wlo1) og docker-nettet `enhetsnett` — verifisert |
 
 Verifisert på benken med 24 V DC og LED på O2: puls på O1 slo av etter
 1 s, LED-en lyste i 20 s (bekreftet visuelt av Jørn). Porten og S2-knappen
 er ikke koblet ennå.
 
-Lærdom: `curl --digest` med `POST`-kropp ga «Bad Request» mot Shellyen;
-`GET /rpc/<metode>?<parametre>` med digest virker. nokkel må bruke en
-digest-klient som håndterer dette.
+Lærdom (fra perioden med passord på): `curl --digest` med `POST`-kropp ga
+«Bad Request» mot Shellyen; `GET /rpc/<metode>?<parametre>` med digest
+virket. Gjelder når passord slås på senere.
 
 ## Shelly-oppsett
 
@@ -139,4 +139,4 @@ digest-klient som håndterer dette.
 - S2: inngangstype `button`; trykknappen mellom 0 V og S2.
 - Skript: [`shelly-skript.js`](shelly-skript.js), aktivert og satt til å
   starte ved oppstart.
-- Lokalt passord på, Shelly Cloud av, fast IP i `enhetsnett`/kontor-wifi.
+- Lokalt passord av inntil videre (Jørn 2026-12-07); Shelly Cloud av; fast IP på kontor-wifi.

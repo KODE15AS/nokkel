@@ -43,7 +43,7 @@ forenklingene er beslutninger, ikke glemte risikoer.
    at lenkeforhåndsvisninger ikke åpner dører. Fjernåpning fra `/admin`.
 7. **Shelly i `enhetsnett`, sikkerhet som en portåpner-puck.** Ingen
    fortigate-bestilling. Lokalt passord på hver Shelly og auto-av-timer i
-   selve releet.
+   selve releet. *Passord utsatt (Jørn 2026-12-07): ikke passord ennå.*
 8. **Åpen/lukket-signal** (magnetkontakt på Shelly-inngangen) på dører og
    porter, for å verifisere at de er lukket.
 9. **Ingen brannliste** i denne drengen.
@@ -85,8 +85,8 @@ Test med Jørn, Jørns mobil og én Shelly 2PM Gen4 på «Testrigg port»
 (`docs/hw/shelly-2pm-gen4/`).
 
 - [x] **Shelly for «Testrigg port» satt opp og benktestet** (2026-12-07):
-      10.10.0.18, fw 2.1.1, switch-profil, skript, passord i `.env`, AP/
-      Cloud/Matter av; nås fra `enhetsnett`. LED-kvittering verifisert.
+      10.10.0.18, fw 2.1.1, switch-profil, skript, AP/Cloud/Matter av,
+      passord av inntil videre (Jørn); nås fra `enhetsnett`. LED-kvittering verifisert.
       Gjenstår ved porten: måle felles = 0 V, koble O1 og S2, teste
       steglogikk og gangtid (`docs/hw/testrigg-port/README.md`).
 - [ ] Drengr-skjelett: Rust-backend, SvelteKit-PWA, SQLite på `/data`,

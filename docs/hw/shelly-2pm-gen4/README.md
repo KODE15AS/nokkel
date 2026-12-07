@@ -28,7 +28,8 @@
   bare rapporterer og ikke styrer releet.
 - **Puls i selve Shellyen:** auto-av-timer på kanal 1 (f.eks. 1 s), slik
   at releet slipper selv om nokkel feiler midt i en åpning.
-- **Sikring:** lokalt passord (digest-autentisering) på, Shelly Cloud av.
+- **Sikring:** Shelly Cloud, Matter og Shelly-AP av. Lokalt passord
+  (digest-autentisering) er utsatt — Jørn 2026-12-07: ikke passord ennå.
 - Lokal RPC-API (Gen2+), webhooks (20), skript og MQTT. Wi-Fi 802.11
   b/g/n/ax 2,4 GHz, Bluetooth 5.0, Zigbee, Matter.
 
