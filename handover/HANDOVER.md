@@ -63,7 +63,7 @@ forenklingene er beslutninger, ikke glemte risikoer.
     container på raven uten publiserte porter. Ingen Swarm.
     *Bygget 2026-12-07:* Svelte + Vite (ikke SvelteKit), samme mønster som
     `deploi-dns`; KODE15-profilens lyse tema (norm «web-profil»). Porten
-    8110 publiseres på localhost og Tailscale bare under testen.
+    8110 publiseres bare på localhost.
 13. **nokkel oppretter ikke personer** (person-API-et, 2026-12-07). Jørn
     legger dem inn i Fiken; nokkel speiler lista og bestiller bare
     «Adresse 2». Endret adgang gjelder først når ordren er godkjent og
@@ -85,9 +85,8 @@ forenklingene er beslutninger, ikke glemte risikoer.
   personen har rollen `admin` i «Adresse 2».
 - SMS: `SMS_AKTIV=true` i `.env` når GatewayAPI har godkjent hvitelisten.
   Inntil da viser `/admin` lenken så den kan sendes manuelt.
-- Under test: `BASE_URL=http://100.65.19.39:8110`, `COOKIE_SECURE=false`.
-  Settes til `https://nokkel.kode15.app` og `true` når web-gateway-ruten
-  finnes — QR-etikettene skrives ut først da.
+- Offentlig på `https://nokkel.kode15.app` via web-gateway
+  (`COOKIE_SECURE=true`). Port 8110 publiseres bare på localhost.
 - Endrende kall krever headeren `X-Nokkel: 1` (CSRF-sperre).
 
 ## Arkitektur i korte trekk
@@ -109,7 +108,8 @@ forenklingene er beslutninger, ikke glemte risikoer.
 - [x] **regnskapssjef:** API for å lese personer og bestille «Adresse 2»
       (`regnskapssjef/docs/person-api.md`). nokkel synket sju personer
       fra containeren 2026-12-07.
-- [ ] **web-gateway:** Caddy-blokk for `nokkel.kode15.app`.
+- [x] **web-gateway:** Caddy-blokk `nokkel.kode15.app` → `nokkel:8110`
+      (2026-12-07, Jørn-klarsignal). Lenke i Drengr-menyen på kode15.app.
 - [x] **deploi-dns:** A-post `nokkel.kode15.app` → 62.92.43.149
       (deploi-dns `9e74252`, 2026-12-07, Jørn-klarsignal). Trengs for
       GatewayAPI-hvitelisten.
@@ -144,8 +144,8 @@ Test med Jørn, Jørns mobil og én Shelly 2PM Gen4 på «Testrigg port»
 - [x] **Åpning:** `/` og `/d/<port-id>` med JavaScript-`POST`;
       «Åpne» i `/admin`. Hendelseslogg i `/admin` og `GET /api/hendelser`
       (Bearer `HENDELSER_TOKEN`) for sikkerhetssjef.
-- [ ] Tilgang under test: Tailscale/kontor-wifi først; offentlig navn
-      (peker til `deploi-dns` og `web-gateway`) når testen er grønn.
+- [x] Test på Tailscale grønn 2026-12-07 (Jørns mobil registrert,
+      releet klikket på første forsøk). Offentlig navn samme dag.
 - [ ] **Ferdig når:** Jørn registrerer seg selv som ny bruker, verifiserer
       mobilen på SMS, skriver ut QR-koden for «Testrigg port», skanner den
       og releet klikker — og fjernåpning fra `/admin` virker.

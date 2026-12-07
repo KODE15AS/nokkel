@@ -11,14 +11,13 @@ lenker på SMS. Drengr under Sikkerhetssjefen (norm «organisasjon»).
 | Hva | Tilgang | URL |
 |---|---|---|
 | Dette repoet på GitHub (privat) | 🌐 Krever innlogging | https://github.com/KODE15AS/nokkel |
-| Webflaten (planlagt) | 🌐 Offentlig | https://nokkel.kode15.app |
-| Webflaten under test | 🔒 Tailscale | http://100.65.19.39:8110 |
-| Admin under test | 🔒 Tailscale | http://100.65.19.39:8110/admin |
+| Webflaten | 🌐 Offentlig | https://nokkel.kode15.app |
+| Admin | 🌐 Offentlig (krever admin-mobil) | https://nokkel.kode15.app/admin |
 | web-gateway (navn, TLS, ruting) | 🌐 Katalog | https://web-gateway.kode15.app |
 
 🌐 = internett · 🔒 = internt (Tailscale/web-gateway)
 
-## Status: etappe 1 bygget, i test på Tailscale
+## Status: etappe 1 bygget og ute på nokkel.kode15.app
 
 Se [`handover/HANDOVER.md`](handover/HANDOVER.md) for beslutningene,
 drift («Slik kjører det») og etappene. Maskinvare med datablad: [`docs/hw/`](docs/hw/).

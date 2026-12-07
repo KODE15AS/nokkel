@@ -8,7 +8,6 @@ services:
     env_file: .env # Shelly, GatewayAPI, regnskapssjef-token; aldri i git (.env.example viser formen)
     ports:
       - "127.0.0.1:8110:8110"    # lokal verifisering
-      - "100.65.19.39:8110:8110" # test via Tailscale før web-gateway-ruten finnes
     volumes:
       - ./.data:/data # SQLite: dører, enheter, kopi av personer, hendelser
     networks:
