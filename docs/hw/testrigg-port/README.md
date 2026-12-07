@@ -26,41 +26,41 @@ RS433, 433,92 MHz, art.nr. 13270040, V2.1:
 | Nr. 6 blå | 24 V ac/dc (forsyning) |
 | Nr. 3–4 sort | Potensialfri relékontakt (kommando) |
 
-## Koblingen
+## Koblingen (revidert 2026-12-07)
 
-Shelly 2PM Gen4 har **ikke** potensialfri kontakt; O1 legger ut +24 V.
-Derfor styrer O1 et mellomrelé K1, og K1s sluttekontakt tar plassen til
-mottakerens sorte ledere nr. 3–4.
+Styrekortet gir **24 V DC** (trykt «24VDC OUTPUT» på kortet, bekreftet av
+Jørn). Shelly 2PM Gen4 i DC-drift (datablad s. 10): klemme **N = +24 V**,
+klemmene **L = Ʇ (0 V)**, og relé 1 slutter **O1 mot L, altså mot 0 V**.
+O1 trekker dermed OPEN ned til 0 V — samme virkning som mottakerens
+relékontakt mellom OPEN og felles, så lenge felles er styrekortets 0 V.
+Da trengs **ikke mellomrelé**.
 
 | Fra | Til |
 |---|---|
-| Styrekort 24VDC OUTPUT + | Shelly `+` |
-| Styrekort 24VDC OUTPUT − | Shelly `Ʇ` og K1 `A2` |
-| Shelly `O1` | K1 `A1` |
-| K1 `COM (11)` | Klemmen der sort nr. 3 satt |
-| K1 `NO (14)` | Klemmen der sort nr. 4 satt |
-| (Etappe 2) +24 V via magnetkontakt | Shelly `S1` |
+| Styrekort 24VDC OUTPUT + | Shelly `N` (+) |
+| Styrekort 24VDC OUTPUT − | Shelly `L` (Ʇ) |
+| Shelly `O1` | Klemmen der sort nr. 3 satt (OPEN) |
+| — | Klemmen der sort nr. 4 satt (felles) brukes ikke; felles = 0 V |
+| (Etappe 2) 0 V via magnetkontakt | Shelly `S1` |
 
-**K1:** et smalt 24 V DC-relémodul med én sluttekontakt og innebygd
-frihjulsdiode (f.eks. Finder 38.51 med 24 V DC-spole, eller tilsvarende
-grensesnittrelé). Kontakten belastes bare med styrekortets
-inngangssignal.
+**Under test** kan O1 kobles **parallelt** med mottakerens sorte nr. 3,
+med mottakeren fortsatt på plass. Da virker fjernkontrollene fortsatt, og
+mottakeren fjernes når nokkel er verifisert.
 
-**Under test** kan K1-kontakten kobles **parallelt** med mottakerens sorte
-ledere i stedet for å erstatte dem. Da virker fjernkontrollene fortsatt,
-og mottakeren fjernes når nokkel er verifisert.
+**Hvis felles ikke er 0 V** (f.eks. en isolert inngang): bruk et 24 V
+DC-mellomrelé — spole mellom N (+24 V) og O1, sluttekontakten på klemmene
+der sort nr. 3 og 4 satt.
 
 ## Før kobling — må bekreftes
 
-- [ ] **Hvilken inngang mottakeren går til.** Bildene viser sorte ledere på
-      OPEN/CLOSE-klemmene og felles; les merkingen og noter nøyaktig hvilke
-      to klemmer nr. 3 og 4 sitter i. Er det en impuls-/steg-inngang
-      (åpne–stopp–lukke), blir oppførselen den samme som fjernkontrollen.
-- [ ] **Spenningen på 24VDC OUTPUT** med multimeter: Shelly krever
-      24 V DC ±10 % (21,6–26,4 V) og riktig polaritet. Er utgangen AC eller
-      utenfor området, trengs egen 24 V DC-forsyning.
-- [ ] **Strøm fra 24VDC OUTPUT:** Shelly < 1,4 W og K1-spolen ca. 0,5 W.
-      Sjekk at utgangen tåler det i tillegg til fotocelle/sikkerhetslist.
+- [x] **24 V DC** på 24VDC OUTPUT — trykt på kortet, bekreftet av Jørn.
+- [ ] **Felles = 0 V:** mål motstand (strømløst, ~0 Ω) eller spenning
+      (påslått, 0 V) mellom klemmen der sort nr. 4 satt og 24VDC OUTPUT −.
+- [ ] **Hvilken klemme sort nr. 3 sitter i** (OPEN eller impuls/steg),
+      og spenningen på den mot 0 V i hvile (forventet positiv, f.eks. 24 V).
+- [ ] **Polaritet** + og − på 24VDC OUTPUT, og at spenningen ligger i
+      21,6–26,4 V.
+- [ ] **Belastning:** Shelly < 1,4 W i tillegg til fotocelle/sikkerhetslist.
 - [ ] Arbeid i styreboksen gjøres **strømløst** (230/400 V til motoren).
       Arbeid på fast installasjon utføres av kvalifisert person.
 
@@ -69,5 +69,6 @@ og mottakeren fjernes når nokkel er verifisert.
 - Profil: to kanaler (switch), ikke cover-modus.
 - Kanal 1: auto-av etter 1 s (puls), oppstartstilstand av.
 - Kanal 2: ikke i bruk.
-- S1: frakoblet modus (`detached`) — rapporterer bare.
+- S1 (etappe 2): frakoblet modus (`detached`) — rapporterer bare.
+  Magnetkontakten kobles mellom 0 V og S1.
 - Lokalt passord på, Shelly Cloud av, fast IP i `enhetsnett`/kontor-wifi.

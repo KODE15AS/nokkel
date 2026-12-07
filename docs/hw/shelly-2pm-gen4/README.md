@@ -12,17 +12,19 @@
 
 ## Det viktigste for nokkel
 
-- **Utgangene er ikke potensialfrie.** O1/O2 slår spenningen fra L (eller
-  +24 V) ut på lasten. Shelly skriver selv at 2PM Gen3/Gen4 ikke passer
-  til garasjeport-styring som krever tørr kontakt, og anbefaler Shelly 1
-  Gen4. Porter og dørautomater med potensialfri «start»-inngang trenger
-  derfor et mellomrelé, eller en Shelly 1 Gen4 i stedet.
-- **Strømforsyning 110–240 V~ eller 24 V⎓ ±10 %.** I testriggen brukes
-  24 V⎓: da ligger også inngangene S1/S2 på 24 V, så ledningen til en
-  magnetkontakt (dør åpen/lukket) ikke bærer nettspenning.
+- **Utgangene er ikke potensialfrie.** Releene slutter O1/O2 mot klemmene
+  L. Shellys produktside fraråder 2PM til garasjeporter som krever tørr
+  kontakt, og anbefaler Shelly 1 Gen4 der.
+- **I 24 V⎓-drift** (datablad s. 10) er **N = +24 V** og **L = Ʇ (0 V)**.
+  Da slutter O1/O2 **mot 0 V** — som en kontakt mot jord. Porter med
+  kommandoinngang som aktiveres ved å trekke den mot styrekortets 0 V,
+  kan derfor styres direkte når Shelly forsynes fra samme 24 V DC
+  (se `../testrigg-port/`). Ellers trengs mellomrelé eller Shelly 1 Gen4.
+- **Inngangene S1/S2** aktiveres i DC-drift ved å kobles mot 0 V (Ʇ);
+  ledningen til en magnetkontakt bærer bare 24 V DC.
 - **To kanaler:** kanal 1 = portåpning (puls), kanal 2 = ledig. S1 =
-  magnetkontakt, i frakoblet modus (`detached`) slik at inngangen bare
-  rapporterer og ikke styrer releet.
+  magnetkontakt mot 0 V, i frakoblet modus (`detached`) slik at inngangen
+  bare rapporterer og ikke styrer releet.
 - **Puls i selve Shellyen:** auto-av-timer på kanal 1 (f.eks. 1 s), slik
   at releet slipper selv om nokkel feiler midt i en åpning.
 - **Sikring:** lokalt passord (digest-autentisering) på, Shelly Cloud av.
