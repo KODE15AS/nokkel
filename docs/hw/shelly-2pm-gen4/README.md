@@ -22,7 +22,8 @@
   (se `../testrigg-port/`). Ellers trengs mellomrelé eller Shelly 1 Gen4.
 - **Inngangene S1/S2** aktiveres i DC-drift ved å kobles mot 0 V (Ʇ);
   ledningen til en magnetkontakt bærer bare 24 V DC.
-- **To kanaler:** kanal 1 = portåpning (puls), kanal 2 = ledig. S1 =
+- **To kanaler:** kanal 1 = portåpning (puls), kanal 2 = 24 V LED-lampe
+  (kvittering ved porten). S1 =
   magnetkontakt mot 0 V, i frakoblet modus (`detached`) slik at inngangen
   bare rapporterer og ikke styrer releet.
 - **Puls i selve Shellyen:** auto-av-timer på kanal 1 (f.eks. 1 s), slik

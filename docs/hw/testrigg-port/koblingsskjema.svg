@@ -24,7 +24,8 @@
     <circle cx="600" cy="250" r="6" fill="#fff" stroke="#000"/><text x="615" y="255">L  (Ʇ, 0 V)</text>
     <circle cx="600" cy="350" r="6" fill="#fff" stroke="#000"/><text x="615" y="355">O1  (slutter mot Ʇ)</text>
     <circle cx="600" cy="300" r="6" fill="#fff" stroke="#999"/><text x="615" y="305" fill="#999">S1</text>
-    <circle cx="600" cy="400" r="6" fill="#fff" stroke="#999"/><text x="615" y="405" fill="#999">O2, S2  ledig</text>
+    <circle cx="830" cy="400" r="6" fill="#fff" stroke="#000"/><text x="815" y="405" text-anchor="end">O2  (slutter mot Ʇ)</text>
+    <circle cx="600" cy="425" r="6" fill="#fff" stroke="#999"/><text x="615" y="430" fill="#999">S2  ledig</text>
     <line x1="760" y1="250" x2="760" y2="320" stroke="#000" stroke-width="1.5"/>
     <line x1="760" y1="320" x2="785" y2="340" stroke="#000" stroke-width="1.5"/>
     <line x1="760" y1="350" x2="760" y2="365" stroke="#000" stroke-width="1.5"/>
@@ -56,6 +57,18 @@
   <rect x="520" y="291" width="36" height="18" fill="#fff" stroke="#999"/>
   <text x="480" y="324" fill="#777" font-size="11">Etappe 2:</text>
   <text x="480" y="337" fill="#777" font-size="11">magnetkontakt → S1</text>
+
+
+  <!-- O2: 24 V LED-lys -->
+  <path d="M560 190 V84 H920 V318" fill="none" stroke="#c62828" stroke-width="2.5"/>
+  <circle cx="560" cy="190" r="4" fill="#c62828"/>
+  <polygon points="908,318 932,318 920,340" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+  <line x1="908" y1="340" x2="932" y2="340" stroke="#2e7d32" stroke-width="2"/>
+  <path d="M936 324 l10 -6 M940 332 l10 -6" stroke="#2e7d32" stroke-width="1.5"/>
+  <path d="M920 340 V400 H836" fill="none" stroke="#000" stroke-width="2.5"/>
+  <text x="845" y="292" font-size="11" fill="#2e7d32" font-weight="700">LED 24 V</text>
+  <text x="845" y="306" font-size="11" fill="#2e7d32">kvittering</text>
+  <text x="600" y="80" font-size="11" fill="#c62828">+24 V til LED</text>
 
   <!-- Gammel mottaker -->
   <rect x="30" y="505" width="250" height="70" rx="6" fill="none" stroke="#999" stroke-dasharray="6 4"/>

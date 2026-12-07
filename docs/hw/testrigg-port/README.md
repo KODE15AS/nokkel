@@ -42,6 +42,25 @@ Da trengs **ikke mellomrelé**.
 | Shelly `O1` | Klemmen der sort nr. 3 satt (OPEN) |
 | — | Klemmen der sort nr. 4 satt (felles) brukes ikke; felles = 0 V |
 | (Etappe 2) 0 V via magnetkontakt | Shelly `S1` |
+| +24 V → LED-lampe (+) | LED-lampe (−) → Shelly `O2` |
+
+### LED-lampe på O2 (kvittering ved porten)
+
+O2 slutter mot 0 V som O1, så en 24 V DC LED-lampe kobles mellom +24 V og
+O2 — slik Shelly tegner lasten i DC-skjemaet. Ingen ekstra komponenter.
+
+- **Lampe:** 24 V DC LED-signallampe for utendørs bruk (IP65), f.eks. en
+  22 mm indikator eller et lite varsellys. Typisk 20–100 mA (0,5–2,4 W).
+- **Bruk:** lyser 3–5 s når en åpning er innvilget (`Switch.Set` med
+  `toggle_after`), slik at brukeren ser ved porten at kommandoen kom fram.
+  Kan også lyse mens porten går, eller ved lockdown.
+- **Ikke blink med releet:** hvert blink er et mekanisk relé-slag og
+  sliter på releet. Ønskes blink, velg en lampe med innebygd blink og la
+  Shelly bare slå den på og av.
+- Lampen belaster 24VDC OUTPUT i tillegg til Shelly (se belastning under).
+
+**S2** er fortsatt ledig, f.eks. til en lokal trykknapp eller endebryter
+«port helt åpen».
 
 **Under test** kan O1 kobles **parallelt** med mottakerens sorte nr. 3,
 med mottakeren fortsatt på plass. Da virker fjernkontrollene fortsatt, og
@@ -60,7 +79,8 @@ der sort nr. 3 og 4 satt.
       og spenningen på den mot 0 V i hvile (forventet positiv, f.eks. 24 V).
 - [ ] **Polaritet** + og − på 24VDC OUTPUT, og at spenningen ligger i
       21,6–26,4 V.
-- [ ] **Belastning:** Shelly < 1,4 W i tillegg til fotocelle/sikkerhetslist.
+- [ ] **Belastning:** Shelly < 1,4 W pluss LED-lampen (opptil ~2,4 W), i
+      tillegg til fotocelle/sikkerhetslist. Sjekk hva 24VDC OUTPUT tåler.
 - [ ] Arbeid i styreboksen gjøres **strømløst** (230/400 V til motoren).
       Arbeid på fast installasjon utføres av kvalifisert person.
 
@@ -68,7 +88,7 @@ der sort nr. 3 og 4 satt.
 
 - Profil: to kanaler (switch), ikke cover-modus.
 - Kanal 1: auto-av etter 1 s (puls), oppstartstilstand av.
-- Kanal 2: ikke i bruk.
+- Kanal 2: LED-lampe, oppstartstilstand av; styres med `toggle_after`.
 - S1 (etappe 2): frakoblet modus (`detached`) — rapporterer bare.
   Magnetkontakten kobles mellom 0 V og S1.
 - Lokalt passord på, Shelly Cloud av, fast IP i `enhetsnett`/kontor-wifi.
