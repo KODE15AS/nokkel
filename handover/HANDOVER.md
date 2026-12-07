@@ -77,8 +77,9 @@ forenklingene er beslutninger, ikke glemte risikoer.
       `2026-12-07-nokkel-adresse2-test`): **maks 250 tegn** på kontakt og
       kontaktperson; JSON med æøå lagres uendret; for lang verdi avvises
       (HTTP 400), kuttes ikke. JSON-formatet må holdes under 250 tegn.
-- [ ] **regnskapssjef:** API for å lese kontaktpersoner og lese/skrive
-      «Adresse 2». Gjenstår: om feltet vises på fakturaer.
+- [ ] **regnskapssjef:** API for å lese personer og bestille «Adresse 2»
+      — peker levert 2026-12-07
+      (`regnskapssjef/handover/2026-12-07-peker-fra-nokkel-person-api.md`).
 - [ ] **web-gateway:** Caddy-blokk for `nokkel.kode15.app`.
 - [ ] **deploi-dns:** A-post for `nokkel.kode15.app`.
 - [ ] **raven-platform:** fjern Docker Swarm fra norm «stack».
