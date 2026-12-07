@@ -67,9 +67,12 @@ forenklingene er beslutninger, ikke glemte risikoer.
 
 ## Avhengigheter som må meldes
 
+- [x] **regnskapssjef: skrivetest av «Adresse 2»** (ordre
+      `2026-12-07-nokkel-adresse2-test`): **maks 250 tegn** på kontakt og
+      kontaktperson; JSON med æøå lagres uendret; for lang verdi avvises
+      (HTTP 400), kuttes ikke. JSON-formatet må holdes under 250 tegn.
 - [ ] **regnskapssjef:** API for å lese kontaktpersoner og lese/skrive
-      «Adresse 2». Test først maks lengde på `streetAddressLine2` og om
-      feltet vises på fakturaer.
+      «Adresse 2». Gjenstår: om feltet vises på fakturaer.
 - [ ] **web-gateway:** Caddy-blokk for `nokkel.kode15.app`.
 - [ ] **deploi-dns:** A-post for `nokkel.kode15.app`.
 - [ ] **raven-platform:** fjern Docker Swarm fra norm «stack».
