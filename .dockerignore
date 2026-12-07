@@ -1,0 +1,8 @@
+.env
+.data
+.git
+server/target
+ui/node_modules
+ui/dist
+docs
+handover

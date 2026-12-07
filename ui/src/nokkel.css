@@ -1,0 +1,80 @@
+body { margin: 0; }
+main { max-width: 640px; margin: 0 auto; padding: 1rem 1rem 3rem; }
+h1 { color: var(--k15-skifer); font-family: var(--k15-font-heading); font-weight: 500; }
+
+.topp {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .75rem 1rem; background: var(--k15-hvit); border-bottom: 1px solid var(--k15-linje);
+}
+.topp img { height: 28px; display: block; }
+.topp span { font-family: var(--k15-font-heading); color: var(--k15-blaagraa-mork); }
+
+.k15-card { margin-bottom: 1rem; color: var(--k15-tekst); }
+.melding { padding: .6rem .8rem; border-radius: 8px; background: var(--k15-flate); color: var(--k15-tekst); }
+.melding.feil { background: #f3e4e2; color: var(--k15-signal-rod); }
+.melding code { word-break: break-all; display: block; margin-top: .3rem; }
+.hjelp { font-size: .9rem; }
+.lenker { margin-top: 2rem; text-align: center; }
+.lenker a, .lenkeknapp { color: var(--k15-blaagraa-mork); }
+.lenkeknapp { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; font: inherit; }
+
+.dorer { display: grid; gap: 1rem; }
+.dorknapp {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .25rem;
+  padding: 1.5rem; border: 0; border-radius: var(--k15-radius-kort);
+  background: var(--k15-skifer); color: var(--k15-hvit); text-align: left; font: inherit; cursor: pointer;
+}
+.dorknapp .navn { font-family: var(--k15-font-heading); font-size: 1.3rem; }
+.dorknapp .tilstand { color: var(--k15-beige); }
+.dorknapp.ok { background: var(--k15-signal-gronn); }
+.dorknapp.ok .tilstand { color: var(--k15-hvit); }
+
+.dorside { text-align: center; }
+.sirkel {
+  width: 180px; height: 180px; margin: 2rem auto; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--k15-font-heading); font-size: 1.4rem;
+  background: var(--k15-blaagraa-lys); color: var(--k15-hvit);
+}
+.sirkel.ok { background: var(--k15-signal-gronn); }
+
+.faner { display: flex; gap: .25rem; margin-bottom: 1rem; border-bottom: 1px solid var(--k15-linje); }
+.faner button { background: none; border: 0; padding: .6rem .9rem; font: inherit; color: var(--k15-blaagraa-lys); cursor: pointer; }
+.faner button.aktiv { color: var(--k15-skifer); border-bottom: 2px solid var(--k15-beige); }
+
+.linje { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.detaljer { font-size: .9rem; color: var(--k15-blaagraa-mork); margin-top: .3rem; }
+.merke { font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; background: var(--k15-flate); color: var(--k15-blaagraa-mork); }
+.merke.gronn { background: var(--k15-signal-gronn); color: var(--k15-hvit); }
+.merke.gul { background: var(--k15-signal-gul); color: var(--k15-hvit); margin-left: .5rem; }
+.person.borte { opacity: .55; }
+.knapper { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.enhet { display: flex; justify-content: space-between; gap: .5rem; font-size: .85rem; margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--k15-linje); }
+fieldset { border: 1px solid var(--k15-linje); border-radius: 8px; margin-top: .75rem; }
+fieldset label { margin-right: 1rem; white-space: nowrap; }
+.skjema label { display: block; margin-bottom: .6rem; font-size: .9rem; }
+.skjema label.rad { display: flex; gap: .4rem; align-items: center; }
+.skjema input:not([type=checkbox]) { display: block; width: 100%; box-sizing: border-box; padding: .5rem; border: 1px solid var(--k15-linje); border-radius: 6px; font: inherit; }
+
+table { width: 100%; border-collapse: collapse; font-size: .85rem; color: var(--k15-tekst); }
+th, td { text-align: left; padding: .4rem; border-bottom: 1px solid var(--k15-linje); vertical-align: top; }
+tbody tr:nth-child(odd) { background: var(--k15-flate); }
+
+.etikett {
+  width: 105mm; height: 148mm; box-sizing: border-box; padding: 10mm;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  border: 1px dashed var(--k15-linje); margin: 0 auto 1rem; background: var(--k15-hvit); color: var(--k15-skifer);
+  page-break-after: always; break-after: page; text-align: center;
+}
+.etikett .logo { width: 45mm; }
+.etikett h2 { font-family: var(--k15-font-heading); font-weight: 500; font-size: 20pt; margin: 0; }
+.etikett .qr { width: 75mm; height: 75mm; }
+.etikett p { margin: 0; font-size: 12pt; }
+.etikett small { font-size: 9pt; color: var(--k15-blaagraa-mork); }
+.ikke-utskrift { text-align: center; padding: 1rem; }
+
+@page { size: A6; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .ikke-utskrift { display: none; }
+  .etikett { border: 0; margin: 0; }
+}

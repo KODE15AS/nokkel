@@ -1,0 +1,26 @@
+services:
+  nokkel:
+    build: .
+    image: nokkel:latest
+    container_name: nokkel
+    restart: unless-stopped
+    user: "1000:1000"
+    env_file: .env # Shelly, GatewayAPI, regnskapssjef-token; aldri i git (.env.example viser formen)
+    ports:
+      - "127.0.0.1:8110:8110"    # lokal verifisering
+      - "100.65.19.39:8110:8110" # test via Tailscale før web-gateway-ruten finnes
+    volumes:
+      - ./.data:/data # SQLite: dører, enheter, kopi av personer, hendelser
+    networks:
+      drengr-nett: # regnskapssjef:8106 og web-gateway
+      enhetsnett: # Shelly-releene på kontor-wifi
+    labels:
+      raven.project: nokkel
+
+networks:
+  drengr-nett:
+    name: drengr-nett
+    external: true
+  enhetsnett:
+    name: enhetsnett
+    external: true

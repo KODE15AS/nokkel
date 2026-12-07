@@ -1,7 +1,8 @@
 # HANDOVER nokkel — levende dokument
 
 Dato: 2026-12-07. Skrevet av Cursor-agent etter utredning med Jørn (chat 0,
-startet i `raven-platform` og flyttet hit). Utviklingen har ikke startet.
+startet i `raven-platform` og flyttet hit). Etappe 1 bygget 2026-12-07
+(se «Slik kjører det» og etappelista).
 
 ## Bakgrunn
 
@@ -60,6 +61,34 @@ forenklingene er beslutninger, ikke glemte risikoer.
 12. **Stack:** Rust-backend (Python bare der nødvendig), SvelteKit-PWA
     (mobil først, mørkt tema, høy kontrast), SQLite på `/data`. Én
     container på raven uten publiserte porter. Ingen Swarm.
+    *Bygget 2026-12-07:* Svelte + Vite (ikke SvelteKit), samme mønster som
+    `deploi-dns`; KODE15-profilens lyse tema (norm «web-profil»). Porten
+    8110 publiseres på localhost og Tailscale bare under testen.
+13. **nokkel oppretter ikke personer** (person-API-et, 2026-12-07). Jørn
+    legger dem inn i Fiken; nokkel speiler lista og bestiller bare
+    «Adresse 2». Endret adgang gjelder først når ordren er godkjent og
+    utført. Ansatt/student = leverandør uten orgnr med mobil. Personer som
+    forsvinner fra lista, er inaktive, mangler mobil eller rolle, har ikke
+    adgang. Ekte adressetekst i «Adresse 2» må flyttes i Fiken først.
+
+## Slik kjører det
+
+- `docker compose up -d --build` i repoet. Container `nokkel`, port 8110,
+  nettene `drengr-nett` (regnskapssjef, web-gateway) og `enhetsnett`
+  (Shelly). SQLite i `.data/nokkel.db` (ikke i git).
+- `server/` Rust (axum, rusqlite), `ui/` Svelte. Tester: `cargo test` i
+  `server/`; kjøres også i Docker-bygget.
+- Synk: hvert femte minutt og etter utført ordre; «Hent nå» i `/admin`.
+  Svarer regnskapssjef `503`, brukes lagret kopi.
+- Første admin: `docker exec nokkel nokkel registreringslenke <contactId>
+  [contactPersonId]` skriver ut en engangslenke (24 t). Krever at
+  personen har rollen `admin` i «Adresse 2».
+- SMS: `SMS_AKTIV=true` i `.env` når GatewayAPI har godkjent hvitelisten.
+  Inntil da viser `/admin` lenken så den kan sendes manuelt.
+- Under test: `BASE_URL=http://100.65.19.39:8110`, `COOKIE_SECURE=false`.
+  Settes til `https://nokkel.kode15.app` og `true` når web-gateway-ruten
+  finnes — QR-etikettene skrives ut først da.
+- Endrende kall krever headeren `X-Nokkel: 1` (CSRF-sperre).
 
 ## Arkitektur i korte trekk
 
@@ -77,9 +106,9 @@ forenklingene er beslutninger, ikke glemte risikoer.
       `2026-12-07-nokkel-adresse2-test`): **maks 250 tegn** på kontakt og
       kontaktperson; JSON med æøå lagres uendret; for lang verdi avvises
       (HTTP 400), kuttes ikke. JSON-formatet må holdes under 250 tegn.
-- [ ] **regnskapssjef:** API for å lese personer og bestille «Adresse 2»
-      — peker levert 2026-12-07
-      (`regnskapssjef/handover/2026-12-07-peker-fra-nokkel-person-api.md`).
+- [x] **regnskapssjef:** API for å lese personer og bestille «Adresse 2»
+      (`regnskapssjef/docs/person-api.md`). nokkel synket sju personer
+      fra containeren 2026-12-07.
 - [ ] **web-gateway:** Caddy-blokk for `nokkel.kode15.app`.
 - [x] **deploi-dns:** A-post `nokkel.kode15.app` → 62.92.43.149
       (deploi-dns `9e74252`, 2026-12-07, Jørn-klarsignal). Trengs for
@@ -99,22 +128,22 @@ Test med Jørn, Jørns mobil og én Shelly 2PM Gen4 på «Testrigg port»
       verifisert på benken.
       Gjenstår ved porten: måle felles = 0 V, koble O1 og S2, teste
       steglogikk og gangtid (`docs/hw/testrigg-port/README.md`).
-- [ ] Drengr-skjelett: Rust-backend, SvelteKit-PWA, SQLite på `/data`,
-      compose på raven i `enhetsnett`, `.env.example`.
-- [ ] Første admin: engangs oppstartslenke laget på raven
-      (kommandolinje), siden ingen admin finnes ennå.
-- [ ] **Ny bruker** i `/admin`: navn, mobil, rolle (admin/leietager/
-      student), dørgrupper. Personen legges i Fiken som kontaktperson med
-      nokkel-JSON i «Adresse 2» via ordre i `regnskapssjef` (godkjennes
-      med knappen der), og speiles i lokal SQLite.
-- [ ] **Verifisering av mobil:** SMS med registreringslenke (GatewayAPI);
-      åpnes den på telefonen, utstedes enhetstoken. Tilbaketrekking.
-- [ ] **Dører og porter** i `/admin`: navn, Shelly-adresse, kanal,
-      pulslengde, dørgruppe. Første: «Testrigg port».
-- [ ] **QR-koder:** utskriftsside per dør (A6-etikett: dørnavn, KODE15-
-      logo, QR til `https://nokkel.kode15.app/d/<port-id>`).
-- [ ] **Åpning:** `/` (mine dører) og `/d/<port-id>` med JavaScript-`POST`;
-      fjernåpning fra `/admin`. Enkel hendelseslogg.
+- [x] Drengr-skjelett (2026-12-07): Rust-backend, Svelte-PWA, SQLite på
+      `/data`, compose i `drengr-nett` og `enhetsnett`, `.env.example`.
+- [x] Første admin: `nokkel registreringslenke` på kommandolinjen.
+      *Venter på at Jørn godkjenner ordre
+      `2026-12-07-nokkel-adresse2-164533` (rollen admin).*
+- [x] **Ny bruker** i `/admin`: personen legges inn i Fiken av Jørn;
+      `/admin` viser lista og bestiller roller og dørgrupper i «Adresse 2».
+- [x] **Verifisering av mobil:** registreringslenke (engangs, 24 t) gir
+      enhetstoken. Tilbaketrekking i `/admin`. *SMS slås på når
+      GatewayAPI-hvitelisten er godkjent (søkt 2026-12-07).*
+- [x] **Dører og porter** i `/admin`: navn, Shelly-adresse, kanal,
+      pulslengde, dørgruppe, «Sjekk Shelly». «Testrigg port» lagt inn.
+- [x] **QR-koder:** `/admin/etiketter`, én A6-etikett per dør.
+- [x] **Åpning:** `/` og `/d/<port-id>` med JavaScript-`POST`;
+      «Åpne» i `/admin`. Hendelseslogg i `/admin` og `GET /api/hendelser`
+      (Bearer `HENDELSER_TOKEN`) for sikkerhetssjef.
 - [ ] Tilgang under test: Tailscale/kontor-wifi først; offentlig navn
       (peker til `deploi-dns` og `web-gateway`) når testen er grønn.
 - [ ] **Ferdig når:** Jørn registrerer seg selv som ny bruker, verifiserer

@@ -1,0 +1,9 @@
+{
+  "name": "KODE15 Nøkkel",
+  "short_name": "Nøkkel",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F4EF",
+  "theme_color": "#233038",
+  "icons": [{ "src": "/kode15-kvadrat.jpg", "sizes": "512x512", "type": "image/jpeg" }]
+}
