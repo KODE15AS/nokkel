@@ -77,9 +77,52 @@ forenklingene er beslutninger, ikke glemte risikoer.
 - [ ] **deploi-dns:** A-post for `nokkel.kode15.app`.
 - [ ] **raven-platform:** fjern Docker Swarm fra norm «stack».
 
-## Fase-plan
+## Etapper (grov skisse, 2026-12-07)
 
-- [ ] **Fase 1:** registrering av mobil via SMS, roller, QR-åpning,
-      `/admin`, `/logg`, åpen/lukket-signal — for de ni bachelorstudentene.
-- [ ] **Fase 2:** gjestelenker på SMS og leietagere.
-- [ ] **Fase 3:** NFC, passkeys, wifiomada-tilstedeværelse, dorkiosk.
+### Etappe 1 — Ny bruker, verifisert mobil, admin og QR-koder
+
+Test med Jørn, Jørns mobil og én Shelly 2PM Gen4 på «Testrigg port»
+(`docs/hw/shelly-2pm-gen4/`).
+
+- [ ] Drengr-skjelett: Rust-backend, SvelteKit-PWA, SQLite på `/data`,
+      compose på raven i `enhetsnett`, `.env.example`.
+- [ ] Første admin: engangs oppstartslenke laget på raven
+      (kommandolinje), siden ingen admin finnes ennå.
+- [ ] **Ny bruker** i `/admin`: navn, mobil, rolle (admin/leietager/
+      student), dørgrupper. Personen legges i Fiken som kontaktperson med
+      nokkel-JSON i «Adresse 2» via ordre i `regnskapssjef` (godkjennes
+      med knappen der), og speiles i lokal SQLite.
+- [ ] **Verifisering av mobil:** SMS med registreringslenke (GatewayAPI);
+      åpnes den på telefonen, utstedes enhetstoken. Tilbaketrekking.
+- [ ] **Dører og porter** i `/admin`: navn, Shelly-adresse, kanal,
+      pulslengde, dørgruppe. Første: «Testrigg port».
+- [ ] **QR-koder:** utskriftsside per dør (A6-etikett: dørnavn, KODE15-
+      logo, QR til `https://nokkel.kode15.app/d/<port-id>`).
+- [ ] **Åpning:** `/` (mine dører) og `/d/<port-id>` med JavaScript-`POST`;
+      fjernåpning fra `/admin`. Enkel hendelseslogg.
+- [ ] Tilgang under test: Tailscale/kontor-wifi først; offentlig navn
+      (peker til `deploi-dns` og `web-gateway`) når testen er grønn.
+- [ ] **Ferdig når:** Jørn registrerer seg selv som ny bruker, verifiserer
+      mobilen på SMS, skriver ut QR-koden for «Testrigg port», skanner den
+      og releet klikker — og fjernåpning fra `/admin` virker.
+
+### Etappe 2 — Dørstatus, logg og tilsyn
+
+- [ ] Magnetkontakt på S1 (åpen/lukket), status i `/` og `/logg`.
+- [ ] Shelly-passord og auto-av-timer satt og verifisert.
+- [ ] `GET /api/hendelser` for sikkerhetssjef.
+
+### Etappe 3 — De ni bachelorstudentene
+
+- [ ] Flere brukere, dørgrupper i praksis, tilbaketrekking testet.
+- [ ] Ekte dører/porter (vurder Shelly 1 Gen4 der porten krever
+      potensialfri kontakt).
+
+### Etappe 4 — Gjester og leietagere
+
+- [ ] Gjestelenker på SMS per Shelly, tidsbegrenset.
+- [ ] Leietagere utsteder gjestelenker for egne/dedikerte dører.
+
+### Etappe 5 — Senere
+
+- [ ] NFC, passkeys, wifiomada-tilstedeværelse, dorkiosk, Journalen.

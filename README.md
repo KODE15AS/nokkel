@@ -19,4 +19,4 @@ lenker på SMS. Drengr under Sikkerhetssjefen (norm «organisasjon»).
 ## Status: rammer besluttet, utviklingen har ikke startet
 
 Se [`handover/HANDOVER.md`](handover/HANDOVER.md) for beslutningene,
-arkitekturen og fase-planen.
+arkitekturen og etappene. Maskinvare med datablad: [`docs/hw/`](docs/hw/).
