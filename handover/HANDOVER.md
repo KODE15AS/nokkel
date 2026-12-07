@@ -25,8 +25,14 @@ forenklingene er beslutninger, ikke glemte risikoer.
    egen sesjonscookie (`HttpOnly`, `Secure`, `SameSite=Strict`).
 2. **Ingen GitHub i `nokkel`.** Admin er en rolle på en registrert mobil.
 3. **Fiken er personregisteret.** Bare Jørn, Regnskapssjefen og
-   Sikkerhetssjefen har Fiken-tilgang. Personer er kontaktpersoner; feltet
-   «Adresse 2» (`streetAddressLine2`) på kontaktpersonen holder en kompakt
+   Sikkerhetssjefen har Fiken-tilgang. To slags personer (2026-12-07):
+   **ansatte og studenter** er egen kontakt som privatperson og
+   leverandør (Fikens råd uten lønnsmodul; Jørn lagt inn slik) — JSON i
+   «Adresse 2» på kontakten; **leietagere** er kontaktpersoner under
+   firmaet (kunde) — JSON i «Adresse 2» på kontaktpersonen, så den ikke
+   havner på fakturaer. Notatfeltet er forkastet: `notes` er read-only i
+   API-et og en logg, ikke et felt. «Adresse 2» (`streetAddressLine2`,
+   maks 250 tegn) holder en kompakt
    JSON med header om at den kun redigeres maskinelt, f.eks.
    `{"_":"MASKINELT – IKKE REDIGER","v":1,"r":["admin"],"d":["d1","p2"]}`.
    Ingen hemmeligheter i JSON-en. Mobilnummer er påkrevd for leietagere.
