@@ -110,6 +110,26 @@ der sort nr. 3 og 4 satt.
 - [ ] Arbeid i styreboksen gjøres **strømløst** (230/400 V til motoren).
       Arbeid på fast installasjon utføres av kvalifisert person.
 
+## Installert enhet (benktest på kontoret 2026-12-07)
+
+| | |
+|---|---|
+| Navn | `nokkel-testrigg-port` |
+| ID / MAC | `shelly2pmg4-58e6c5366a78` / 58:E6:C5:36:6A:78 |
+| IP | 10.10.0.18 på KODE15 (DHCP; reservasjon ikke lagt inn ennå) |
+| Firmware | 2.1.1 (oppdatert fra 1.7.99) |
+| Profil | `switch` (levert som `cover`) |
+| Sikring | Lokalt passord på (bruker `admin`, passord i `nokkel/.env` → Bitwarden), Shelly-AP av, Cloud av, Matter av |
+| Nås fra | raven (wlo1) og docker-nettet `enhetsnett` — verifisert |
+
+Verifisert på benken med 24 V DC og LED på O2: puls på O1 slo av etter
+1 s, LED-en lyste i 20 s (bekreftet visuelt av Jørn). Porten og S2-knappen
+er ikke koblet ennå.
+
+Lærdom: `curl --digest` med `POST`-kropp ga «Bad Request» mot Shellyen;
+`GET /rpc/<metode>?<parametre>` med digest virker. nokkel må bruke en
+digest-klient som håndterer dette.
+
 ## Shelly-oppsett
 
 - Profil: to kanaler (switch), ikke cover-modus.
