@@ -81,7 +81,9 @@ forenklingene er beslutninger, ikke glemte risikoer.
       — peker levert 2026-12-07
       (`regnskapssjef/handover/2026-12-07-peker-fra-nokkel-person-api.md`).
 - [ ] **web-gateway:** Caddy-blokk for `nokkel.kode15.app`.
-- [ ] **deploi-dns:** A-post for `nokkel.kode15.app`.
+- [x] **deploi-dns:** A-post `nokkel.kode15.app` → 62.92.43.149
+      (deploi-dns `9e74252`, 2026-12-07, Jørn-klarsignal). Trengs for
+      GatewayAPI-hvitelisten.
 - [ ] **raven-platform:** fjern Docker Swarm fra norm «stack».
 
 ## Etapper (grov skisse, 2026-12-07)
