@@ -1,2 +1,22 @@
 # nokkel
-Nøkkel skal være KODE15 as sin adgangs og identifteterings nøkkel 
+
+Drengen som eier KODE15s **adgang og identifisering**: hvem som er
+registrert, hvilken mobiltelefon som er deres nøkkel, og hvilke dører og
+porter de får åpne. Dørene styres av Shelly-releer i `enhetsnett`; brukerne
+åpner med mobilen via QR-kode på døra, og gjester får tidsbegrensede
+lenker på SMS. Drengr under Sikkerhetssjefen (norm «organisasjon»).
+
+## Lenker
+
+| Hva | Tilgang | URL |
+|---|---|---|
+| Dette repoet på GitHub (privat) | 🌐 Krever innlogging | https://github.com/KODE15AS/nokkel |
+| Webflaten (planlagt) | 🌐 Offentlig | https://nokkel.kode15.app |
+| web-gateway (navn, TLS, ruting) | 🌐 Katalog | https://web-gateway.kode15.app |
+
+🌐 = internett · 🔒 = internt (Tailscale/web-gateway)
+
+## Status: rammer besluttet, utviklingen har ikke startet
+
+Se [`handover/HANDOVER.md`](handover/HANDOVER.md) for beslutningene,
+arkitekturen og fase-planen.

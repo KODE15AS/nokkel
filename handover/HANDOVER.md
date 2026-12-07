@@ -1,0 +1,82 @@
+# HANDOVER nokkel — levende dokument
+
+Dato: 2026-12-07. Skrevet av Cursor-agent etter utredning med Jørn (chat 0,
+startet i `raven-platform` og flyttet hit). Utviklingen har ikke startet.
+
+## Bakgrunn
+
+Utgangspunktet var to utkast fra Jørn, evaluert etter norm «mythbusters»:
+
+- 2026-11-26 «Design Spec Innlogging, Autentisering og Kontrollplan i
+  KODE15» — felles identitetsmotor i `web-gateway`, `github-portvakt`,
+  kontrollpanel og Swarm. Forkastet som helhet.
+- 2026-12-07 «Oppdatert nøkkel-spec for kode15.app» — denne drengen.
+  Produktet og webflaten beholdt; identitetsgrunnmuren forenklet etter
+  beslutningene under.
+
+KODE15 er en liten organisasjon med små konsekvenser ved brudd og aktiv
+overvåking fra Sikkerhetssjefen. Løsningen er derfor **bevisst forenklet**;
+forenklingene er beslutninger, ikke glemte risikoer.
+
+## Beslutninger (2026-12-07 — ikke re-diskuter uten grunn)
+
+1. **Alt samles i `nokkel`.** Ingen felles innloggingsdrengr, ingen
+   identitet i `web-gateway`, ingen injiserte aktørheadere. `nokkel` setter
+   egen sesjonscookie (`HttpOnly`, `Secure`, `SameSite=Strict`).
+2. **Ingen GitHub i `nokkel`.** Admin er en rolle på en registrert mobil.
+3. **Fiken er personregisteret.** Bare Jørn, Regnskapssjefen og
+   Sikkerhetssjefen har Fiken-tilgang. Personer er kontaktpersoner; feltet
+   «Adresse 2» (`streetAddressLine2`) på kontaktpersonen holder en kompakt
+   JSON med header om at den kun redigeres maskinelt, f.eks.
+   `{"_":"MASKINELT – IKKE REDIGER","v":1,"r":["admin"],"d":["d1","p2"]}`.
+   Ingen hemmeligheter i JSON-en. Mobilnummer er påkrevd for leietagere.
+4. **Registrert mobil er nøkkelen.** Admin sender registreringslenke på SMS
+   til nummeret i Fiken; åpnes den på telefonen, utstedes et langlivet
+   enhetstoken (cookie; kun hash lagres). Tilbaketrekking i `/admin`.
+   Passkeys kan erstatte enhetstokenet senere.
+5. **Gjester** får tidsbegrenset lenke (`/g/<token>`) per Shelly-enhet på
+   SMS. Utstedes av admin og av registrerte leietagere for egne eller
+   dedikerte dører. Ruten er åpen; token er tilfeldig, kortlivet, lagres
+   som hash, og ruten har forespørselsgrense.
+6. **QR-kode per dør først** (`/d/<port-id>`); NFC senere. Siden åpner
+   automatisk via JavaScript-`POST` etter lasting — aldri på `GET` — slik
+   at lenkeforhåndsvisninger ikke åpner dører. Fjernåpning fra `/admin`.
+7. **Shelly i `enhetsnett`, sikkerhet som en portåpner-puck.** Ingen
+   fortigate-bestilling. Lokalt passord på hver Shelly og auto-av-timer i
+   selve releet.
+8. **Åpen/lukket-signal** (magnetkontakt på Shelly-inngangen) på dører og
+   porter, for å verifisere at de er lukket.
+9. **Ingen brannliste** i denne drengen.
+10. **Feilsituasjoner:** alle dører og porter kan åpnes manuelt innenfra.
+11. **Ingen avhengighet til Journalen, dorkiosk eller meldingsbroker.**
+    Sikkerhetssjefen henter `GET /api/hendelser`; webhook og Journalen
+    kobles på senere.
+12. **Stack:** Rust-backend (Python bare der nødvendig), SvelteKit-PWA
+    (mobil først, mørkt tema, høy kontrast), SQLite på `/data`. Én
+    container på raven uten publiserte porter. Ingen Swarm.
+
+## Arkitektur i korte trekk
+
+- Lokal kopi av Fiken-data i SQLite, synket jevnlig via `regnskapssjef`,
+  slik at dørene virker når Fiken er nede. Avsluttet kontakt i Fiken
+  stenger tilgang ved neste synk.
+- Ruter: `/` (mine dører), `/d/<port-id>`, `/g/<token>`, `/admin`,
+  `/logg`, `/api/hendelser`.
+- Hendelser: åpning forsøkt/innvilget/avvist, dør åpnet/lukket (fra
+  magnetkontakt), gjestenøkkel brukt, admin-handlinger.
+
+## Avhengigheter som må meldes
+
+- [ ] **regnskapssjef:** API for å lese kontaktpersoner og lese/skrive
+      «Adresse 2». Test først maks lengde på `streetAddressLine2` og om
+      feltet vises på fakturaer.
+- [ ] **web-gateway:** Caddy-blokk for `nokkel.kode15.app`.
+- [ ] **deploi-dns:** A-post for `nokkel.kode15.app`.
+- [ ] **raven-platform:** fjern Docker Swarm fra norm «stack».
+
+## Fase-plan
+
+- [ ] **Fase 1:** registrering av mobil via SMS, roller, QR-åpning,
+      `/admin`, `/logg`, åpen/lukket-signal — for de ni bachelorstudentene.
+- [ ] **Fase 2:** gjestelenker på SMS og leietagere.
+- [ ] **Fase 3:** NFC, passkeys, wifiomada-tilstedeværelse, dorkiosk.
