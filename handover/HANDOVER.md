@@ -86,7 +86,8 @@ Test med Jørn, Jørns mobil og én Shelly 2PM Gen4 på «Testrigg port»
 
 - [x] **Shelly for «Testrigg port» satt opp og benktestet** (2026-12-07):
       10.10.0.18, fw 2.1.1, switch-profil, skript, AP/Cloud/Matter av,
-      passord av inntil videre (Jørn); nås fra `enhetsnett`. LED-kvittering verifisert.
+      passord av inntil videre (Jørn); nås fra `enhetsnett`. LED-kvittering og S2 → O1 → LED
+      verifisert på benken.
       Gjenstår ved porten: måle felles = 0 V, koble O1 og S2, teste
       steglogikk og gangtid (`docs/hw/testrigg-port/README.md`).
 - [ ] Drengr-skjelett: Rust-backend, SvelteKit-PWA, SQLite på `/data`,

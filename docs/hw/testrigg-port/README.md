@@ -123,8 +123,10 @@ der sort nr. 3 og 4 satt.
 | Nås fra | raven (wlo1) og docker-nettet `enhetsnett` — verifisert |
 
 Verifisert på benken med 24 V DC og LED på O2: puls på O1 slo av etter
-1 s, LED-en lyste i 20 s (bekreftet visuelt av Jørn). Porten og S2-knappen
-er ikke koblet ennå.
+1 s, LED-en lyste i 20 s (bekreftet visuelt av Jørn). S2 kortsluttet mot
+0 V ga puls på O1 og LED i 20 s (bekreftet av Jørn) — hele kjeden
+knapp → skript → O1 → LED virker. Porten og selve trykknappen er ikke
+koblet ennå.
 
 Lærdom (fra perioden med passord på): `curl --digest` med `POST`-kropp ga
 «Bad Request» mot Shellyen; `GET /rpc/<metode>?<parametre>` med digest
