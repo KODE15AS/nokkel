@@ -1,13 +1,73 @@
+/* Sidespesifikt — kun k15-tokens (norm «web-profil»). Topplinje og smuler som regnskapssjef. */
 body { margin: 0; }
-main { max-width: 640px; margin: 0 auto; padding: 1rem 1rem 3rem; }
-h1 { color: var(--k15-skifer); font-family: var(--k15-font-heading); font-weight: 500; }
 
-.topp {
-  display: flex; align-items: center; gap: .75rem;
-  padding: .75rem 1rem; background: var(--k15-hvit); border-bottom: 1px solid var(--k15-linje);
+.k-topp { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 32px; }
+.k-topp .k15-logo { height: 58px; }
+.k-meny { display: flex; align-items: center; gap: 30px;
+  font-family: var(--k15-font-heading); font-size: 13px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase; }
+.k-meny > a { color: var(--k15-blaagraa-mork); text-decoration: none; }
+.k-meny > a:hover { color: var(--k15-skifer); }
+
+.k-smuler-rad { max-width: 960px; margin: 0 auto; padding: 16px 20px 0; }
+.k-main { max-width: 960px; margin: 0 auto; padding: 32px 20px 56px; min-height: 50vh; }
+.k-sentrert, .k-hint { text-align: center; }
+.k-hint { font-size: 13px; margin-top: 28px; }
+.k-tittel { text-align: center; margin-top: 48px; }
+
+/* Toppfelt: nøkkelen på skifer, rutene i bildet går i ett med flaten. */
+.k-helt {
+  display: grid; grid-template-columns: minmax(200px, 340px) 1fr; align-items: center; gap: 40px;
+  background: var(--k15-skifer); border-radius: var(--k15-radius-kort); overflow: hidden;
+  padding: 28px 44px 28px 28px;
 }
-.topp img { height: 28px; display: block; }
-.topp span { font-family: var(--k15-font-heading); color: var(--k15-blaagraa-mork); }
+.k-helt-bilde { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+.k-helt .k15-kicker { color: var(--k15-beige); margin: 0 0 10px; }
+.k-helt h1 { color: var(--k15-hvit); font-size: 44px; margin: 0; }
+.k-helt-linje { color: var(--k15-flate); font-family: var(--k15-font-heading); font-size: 20px;
+  line-height: 1.4; margin: 14px 0 0; }
+.k-helt-linje::before { content: ""; display: block; width: 56px; height: 3px;
+  background: var(--k15-beige); margin-bottom: 16px; }
+.k-helt.kompakt { grid-template-columns: 150px 1fr; padding: 18px 28px 18px 18px; gap: 28px; }
+.k-helt.kompakt h1 { font-size: 34px; }
+.k-helt.kompakt .k-helt-linje { font-size: 17px; }
+
+.k-intro { max-width: 680px; margin: 36px auto 0; text-align: center; }
+.k-intro .melding { text-align: left; margin-top: 20px; }
+.k-punchline { margin: 40px auto; max-width: 560px; text-align: center;
+  font-family: var(--k15-font-heading); font-size: 24px; font-weight: 400; line-height: 1.35;
+  color: var(--k15-blaagraa-mork); }
+.k-punchline::before, .k-punchline::after { content: ""; display: block; width: 56px; height: 3px;
+  background: var(--k15-beige); margin: 0 auto 20px; }
+.k-punchline::after { margin: 20px auto 0; }
+
+/* Dørkort: k15-rute som knapp. */
+.k-dor { font: inherit; text-align: left; cursor: pointer; width: 100%; }
+.k-dor h3 { font-size: 22px; }
+.k-dor:disabled { cursor: progress; }
+.k-dor.ok { background: var(--k15-signal-gronn); border-color: var(--k15-signal-gronn); }
+.k-dor.ok h3, .k-dor.ok p, .k-dor.ok .k15-nummer { color: var(--k15-hvit); }
+.k-dor.feilet { border-color: var(--k15-signal-rod); }
+.k-dor.feilet p { color: var(--k15-signal-rod); }
+
+@media (max-width: 600px) {
+  .k-topp { padding: 14px 16px; gap: 12px; }
+  .k-topp .k15-logo { height: 42px; }
+  .k-meny { gap: 16px; font-size: 12px; letter-spacing: .08em; }
+  .k-meny-ekstra { display: none; }
+  .k-main { padding: 20px 14px 40px; }
+  .k-helt, .k-helt.kompakt { grid-template-columns: 1fr; padding: 20px; gap: 20px; text-align: center; }
+  .k-helt-bilde { max-width: 260px; margin: 0 auto; }
+  .k-helt.kompakt { grid-template-columns: 84px 1fr; text-align: left; padding: 14px; gap: 16px; }
+  .k-helt.kompakt .k15-kicker { display: none; }
+  .k-helt h1 { font-size: 34px; }
+  .k-helt.kompakt h1 { font-size: 24px; }
+  .k-helt.kompakt .k-helt-linje { font-size: 15px; margin-top: 6px; }
+  .k-helt.kompakt .k-helt-linje::before { display: none; }
+  .k-helt-linje::before { margin: 0 auto 16px; }
+  .k-punchline { font-size: 19px; margin: 28px auto; }
+}
 
 .k15-card { margin-bottom: 1rem; color: var(--k15-tekst); }
 .melding { padding: .6rem .8rem; border-radius: 8px; background: var(--k15-flate); color: var(--k15-tekst); }

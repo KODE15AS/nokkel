@@ -18,6 +18,7 @@ use serde_json::{json, Value};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tower_http::services::{ServeDir, ServeFile};
+use tower_http::set_header::SetResponseHeaderLayer;
 
 use db::{Adgang, Adresse2, Dor, Person};
 
@@ -466,7 +467,12 @@ async fn main() -> anyhow::Result<()> {
     tokio::spawn(bakgrunn(app.clone()));
 
     let ui_dir = env("UI_DIR", "/srv/ui");
-    let statisk = ServeDir::new(&ui_dir).fallback(ServeFile::new(format!("{ui_dir}/index.html")));
+    let statisk = tower::ServiceBuilder::new()
+        .layer(SetResponseHeaderLayer::if_not_present(
+            header::CACHE_CONTROL,
+            header::HeaderValue::from_static("no-cache"),
+        ))
+        .service(ServeDir::new(&ui_dir).fallback(ServeFile::new(format!("{ui_dir}/index.html"))));
     let ruter = Router::new()
         .route("/healthz", get(|| async { "ok" }))
         .route("/api/meg", get(meg))

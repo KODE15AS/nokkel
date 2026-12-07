@@ -5,5 +5,8 @@
   "display": "standalone",
   "background_color": "#F7F4EF",
   "theme_color": "#233038",
-  "icons": [{ "src": "/kode15-kvadrat.jpg", "sizes": "512x512", "type": "image/jpeg" }]
+  "icons": [
+    { "src": "/nokkel-512.jpg", "sizes": "512x512", "type": "image/jpeg" },
+    { "src": "/nokkel-ikon.jpg", "sizes": "192x192", "type": "image/jpeg" }
+  ]
 }

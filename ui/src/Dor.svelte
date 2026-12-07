@@ -1,11 +1,14 @@
 <script>
   import { api } from './api.js'
+  import { smuler } from './smuler.js'
 
   export let id
 
   let dor = null
   let tilstand = 'laster'
   let feil = ''
+
+  smuler.set([{ navn: 'Dør' }])
 
   async function apne() {
     tilstand = 'apner'
@@ -23,6 +26,7 @@
   api(`/api/dorer/${id}`)
     .then((d) => {
       dor = d
+      smuler.set([{ navn: d.navn }])
       if (d.tilgang) apne()
       else tilstand = 'ingen'
     })
@@ -33,6 +37,7 @@
 </script>
 
 <section class="dorside">
+  <p class="k15-kicker">Dør</p>
   <h1>{dor ? dor.navn : 'Dør'}</h1>
   {#if tilstand === 'laster'}
     <p>Laster …</p>

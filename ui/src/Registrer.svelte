@@ -1,10 +1,13 @@
 <script>
   import { api } from './api.js'
+  import { smuler } from './smuler.js'
 
   export let token
 
   let tilstand = 'klar'
   let feil = ''
+
+  smuler.set([{ navn: 'Registrer telefonen' }])
 
   // Krever et trykk: forhåndsvisning av lenker i SMS-apper skal ikke bruke opp lenken.
   async function registrer() {

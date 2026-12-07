@@ -14,7 +14,7 @@
   </p>
   {#each o.dorer.filter((d) => d.aktiv) as d}
     <section class="etikett">
-      <img class="logo" src="/kode15-logo.png" alt="KODE15" />
+      <img class="logo" src="/kode15-app-logo.png" alt="KODE15.app" />
       <h2>{d.navn}</h2>
       <img class="qr" src="/api/admin/dorer/{d.id}/qr.svg" alt="QR-kode for {d.navn}" />
       <p>Skann med kameraet for å åpne</p>

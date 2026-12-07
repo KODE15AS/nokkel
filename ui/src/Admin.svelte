@@ -1,5 +1,8 @@
 <script>
   import { api } from './api.js'
+  import { smuler } from './smuler.js'
+
+  smuler.set([{ navn: 'Admin' }])
 
   let o = null
   let feil = ''
@@ -111,6 +114,7 @@
 {:else if !o}
   <p>Laster …</p>
 {:else}
+  <p class="k15-kicker">Drengr · adgang</p>
   <h1>Admin</h1>
   <nav class="faner">
     {#each [['personer', 'Personer'], ['dorer', 'Dører'], ['bestillinger', 'Bestillinger'], ['logg', 'Logg']] as [id, navn]}
