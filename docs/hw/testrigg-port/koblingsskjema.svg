@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Montserrat, Arial, sans-serif" font-size="14">
-  <rect width="1000" height="600" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Montserrat, Arial, sans-serif" font-size="14">
+  <rect width="1000" height="640" fill="#ffffff"/>
   <text x="30" y="36" font-size="22" font-weight="700">Testrigg port — Shelly 2PM Gen4 i stedet for 433 MHz-mottaker</text>
   <text x="30" y="60" fill="#555">Kun lavspenningssiden (24 V DC). 230/400 V-delen i styreboksen røres ikke. Revidert 2026-12-07.</text>
 
@@ -25,7 +25,7 @@
     <circle cx="600" cy="350" r="6" fill="#fff" stroke="#000"/><text x="615" y="355">O1  (slutter mot Ʇ)</text>
     <circle cx="600" cy="300" r="6" fill="#fff" stroke="#999"/><text x="615" y="305" fill="#999">S1</text>
     <circle cx="830" cy="400" r="6" fill="#fff" stroke="#000"/><text x="815" y="405" text-anchor="end">O2  (slutter mot Ʇ)</text>
-    <circle cx="600" cy="425" r="6" fill="#fff" stroke="#999"/><text x="615" y="430" fill="#999">S2  ledig</text>
+    <circle cx="600" cy="425" r="6" fill="#fff" stroke="#000"/><text x="615" y="430">S2  (knapp)</text>
     <line x1="760" y1="250" x2="760" y2="320" stroke="#000" stroke-width="1.5"/>
     <line x1="760" y1="320" x2="785" y2="340" stroke="#000" stroke-width="1.5"/>
     <line x1="760" y1="350" x2="760" y2="365" stroke="#000" stroke-width="1.5"/>
@@ -56,7 +56,7 @@
   <circle cx="500" cy="250" r="4" fill="#999"/>
   <rect x="520" y="291" width="36" height="18" fill="#fff" stroke="#999"/>
   <text x="480" y="324" fill="#777" font-size="11">Etappe 2:</text>
-  <text x="480" y="337" fill="#777" font-size="11">magnetkontakt → S1</text>
+  <text x="480" y="337" fill="#777" font-size="11">magnetkontakt</text>
 
 
   <!-- O2: 24 V LED-lys -->
@@ -66,9 +66,20 @@
   <line x1="908" y1="340" x2="932" y2="340" stroke="#2e7d32" stroke-width="2"/>
   <path d="M936 324 l10 -6 M940 332 l10 -6" stroke="#2e7d32" stroke-width="1.5"/>
   <path d="M920 340 V400 H836" fill="none" stroke="#000" stroke-width="2.5"/>
-  <text x="845" y="292" font-size="11" fill="#2e7d32" font-weight="700">LED 24 V</text>
-  <text x="845" y="306" font-size="11" fill="#2e7d32">kvittering</text>
+  <text x="845" y="278" font-size="11" fill="#2e7d32" font-weight="700">LED 24 V</text>
+  <text x="845" y="292" font-size="11" fill="#2e7d32">kvittering +</text><text x="845" y="306" font-size="11" fill="#2e7d32">gangtid</text>
   <text x="600" y="80" font-size="11" fill="#c62828">+24 V til LED</text>
+
+
+  <!-- S2: trykknapp innside -->
+  <path d="M576 250 V372" fill="none" stroke="#1565c0" stroke-width="2.5"/>
+  <circle cx="576" cy="250" r="4" fill="#1565c0"/>
+  <line x1="576" y1="372" x2="590" y2="398" stroke="#000" stroke-width="2"/>
+  <line x1="574" y1="384" x2="592" y2="384" stroke="#000" stroke-width="2"/>
+  <line x1="583" y1="384" x2="583" y2="376" stroke="#000" stroke-width="2"/>
+  <path d="M576 404 V425 H594" fill="none" stroke="#000" stroke-width="2.5"/>
+  <text x="568" y="388" font-size="11" text-anchor="end" font-weight="700">Trykknapp innside</text>
+  <text x="568" y="402" font-size="11" text-anchor="end">(slutte, 0 V → S2)</text>
 
   <!-- Gammel mottaker -->
   <rect x="30" y="505" width="250" height="70" rx="6" fill="none" stroke="#999" stroke-dasharray="6 4"/>
@@ -77,9 +88,12 @@
   <text x="42" y="563" fill="#777" font-size="12">brun +24 V · blå 0 V · sort 3–4 relé</text>
 
   <!-- Merknad -->
-  <rect x="320" y="485" width="650" height="95" rx="6" fill="#fff8e1" stroke="#ef6c00"/>
+  <rect x="320" y="485" width="650" height="140" rx="6" fill="#fff8e1" stroke="#ef6c00"/>
   <text x="335" y="508" font-weight="700">Hvorfor uten mellomrelé</text>
   <text x="335" y="528" font-size="12">I 24 V DC-drift er Shelly-klemmene L = Ʇ (0 V) og N = +24 V (datablad s. 10).</text>
   <text x="335" y="545" font-size="12">Relé 1 slutter O1 mot L, altså mot 0 V — samme virkning som mottakerens kontakt</text>
   <text x="335" y="562" font-size="12">mellom OPEN og felles, forutsatt at felles er styrekortets 0 V. Ellers: mellomrelé.</text>
+  <text x="335" y="586" font-weight="700" font-size="13">S2 og LED</text>
+  <text x="335" y="604" font-size="12">Trykk på S2 → Shelly-skript gir én puls på O1 (som fjernkontrollen); styrekortets</text>
+  <text x="335" y="620" font-size="12">steglogikk gjør åpne – stopp – lukke – stopp – motsatt. LED på O2 lyser i gangtiden.</text>
 </svg>

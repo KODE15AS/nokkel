@@ -43,6 +43,27 @@ Da trengs **ikke mellomrelé**.
 | — | Klemmen der sort nr. 4 satt (felles) brukes ikke; felles = 0 V |
 | (Etappe 2) 0 V via magnetkontakt | Shelly `S1` |
 | +24 V → LED-lampe (+) | LED-lampe (−) → Shelly `O2` |
+| 0 V → trykknapp innside (slutte) | Shelly `S2` |
+
+### Trykknapp på S2 (betjening fra innsiden)
+
+Ønsket oppførsel ved trykk:
+
+| Portens tilstand | Trykk gir |
+|---|---|
+| Helt nede | Går opp |
+| Helt oppe | Går ned |
+| I bevegelse | Stopper |
+| Stoppet | Går i motsatt retning |
+
+Dette er en vanlig **steglogikk** i portstyringer, og fjernkontrollen
+(én knapp, én relékontakt) bruker trolig allerede den samme inngangen. Derfor
+gjør knappen nøyaktig det fjernkontrollen gjør: [`shelly-skript.js`](shelly-skript.js)
+gir én puls på O1 ved trykk på S2, og styrekortet står for sekvensen.
+Skriptet kjører lokalt i Shellyen og virker uten nett og uten nokkel.
+
+Knappen er en vanlig slutte-trykknapp mellom 0 V og S2 (24 V DC i
+ledningen).
 
 ### LED-lampe på O2 (kvittering ved porten)
 
@@ -51,16 +72,15 @@ O2 — slik Shelly tegner lasten i DC-skjemaet. Ingen ekstra komponenter.
 
 - **Lampe:** 24 V DC LED-signallampe for utendørs bruk (IP65), f.eks. en
   22 mm indikator eller et lite varsellys. Typisk 20–100 mA (0,5–2,4 W).
-- **Bruk:** lyser 3–5 s når en åpning er innvilget (`Switch.Set` med
-  `toggle_after`), slik at brukeren ser ved porten at kommandoen kom fram.
-  Kan også lyse mens porten går, eller ved lockdown.
+- **Bruk:** tennes i samme øyeblikk som O1 gir puls — fra nokkel eller fra
+  knappen — og lyser i portens gangtid (`GANGTID_S` i skriptet, minst
+  3–5 s). Brukeren ser da ved porten at kommandoen kom fram før porten
+  begynner å gå, og lampen lyser mens porten går. nokkel trenger bare å
+  pulse O1; skriptet tenner lampen.
 - **Ikke blink med releet:** hvert blink er et mekanisk relé-slag og
   sliter på releet. Ønskes blink, velg en lampe med innebygd blink og la
   Shelly bare slå den på og av.
 - Lampen belaster 24VDC OUTPUT i tillegg til Shelly (se belastning under).
-
-**S2** er fortsatt ledig, f.eks. til en lokal trykknapp eller endebryter
-«port helt åpen».
 
 **Under test** kan O1 kobles **parallelt** med mottakerens sorte nr. 3,
 med mottakeren fortsatt på plass. Da virker fjernkontrollene fortsatt, og
@@ -77,6 +97,12 @@ der sort nr. 3 og 4 satt.
       (påslått, 0 V) mellom klemmen der sort nr. 4 satt og 24VDC OUTPUT −.
 - [ ] **Hvilken klemme sort nr. 3 sitter i** (OPEN eller impuls/steg),
       og spenningen på den mot 0 V i hvile (forventet positiv, f.eks. 24 V).
+- [ ] **Steglogikk:** test fjernkontrollen i dag — gir én knapp åpne –
+      stopp – lukke – stopp – motsatt? Hvis ja, virker S2 som ønsket. Hvis
+      inngangen bare åpner, må sekvensen lages i Shelly med egne utganger
+      til CLOSE og STOP (ikke ledige når O2 brukes til LED).
+- [ ] **Gangtid:** mål tiden porten bruker fra helt nede til helt oppe, og
+      sett `GANGTID_S` i skriptet.
 - [ ] **Polaritet** + og − på 24VDC OUTPUT, og at spenningen ligger i
       21,6–26,4 V.
 - [ ] **Belastning:** Shelly < 1,4 W pluss LED-lampen (opptil ~2,4 W), i
@@ -87,8 +113,10 @@ der sort nr. 3 og 4 satt.
 ## Shelly-oppsett
 
 - Profil: to kanaler (switch), ikke cover-modus.
-- Kanal 1: auto-av etter 1 s (puls), oppstartstilstand av.
-- Kanal 2: LED-lampe, oppstartstilstand av; styres med `toggle_after`.
-- S1 (etappe 2): frakoblet modus (`detached`) — rapporterer bare.
-  Magnetkontakten kobles mellom 0 V og S1.
+- Kanal 1 (O1): `in_mode` `detached`, auto-av etter 1 s, oppstart av.
+- Kanal 2 (O2, LED): `in_mode` `detached`, oppstart av.
+- S1 (etappe 2): magnetkontakt mellom 0 V og S1, rapporterer bare.
+- S2: inngangstype `button`; trykknappen mellom 0 V og S2.
+- Skript: [`shelly-skript.js`](shelly-skript.js), aktivert og satt til å
+  starte ved oppstart.
 - Lokalt passord på, Shelly Cloud av, fast IP i `enhetsnett`/kontor-wifi.

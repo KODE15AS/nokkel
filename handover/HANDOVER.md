@@ -109,8 +109,10 @@ Test med Jørn, Jørns mobil og én Shelly 2PM Gen4 på «Testrigg port»
 ### Etappe 2 — Dørstatus, logg og tilsyn
 
 - [ ] Magnetkontakt på S1 (åpen/lukket), status i `/` og `/logg`.
-- [ ] 24 V LED-lampe på O2 som kvittering ved porten når åpning er
-      innvilget (`docs/hw/testrigg-port/`).
+- [ ] 24 V LED-lampe på O2: tennes ved hver puls på O1 og lyser i
+      gangtiden (`docs/hw/testrigg-port/shelly-skript.js`).
+- [ ] Trykknapp innside på S2: én puls på O1, styrekortets steglogikk gjør
+      åpne – stopp – lukke – stopp – motsatt.
 - [ ] Shelly-passord og auto-av-timer satt og verifisert.
 - [ ] `GET /api/hendelser` for sikkerhetssjef.
 
