@@ -4,7 +4,8 @@
 |---|---|
 | Modell | Shelly 2PM Gen4, `S4SW-002P16EU` |
 | Bruk i nokkel | Testrigg port (etappe 1) |
-| Kjøpt | Komplett, faktura 9004513543 (20.11.2026), varenr. 1341364, kr 239,20 eks. mva |
+| Kjøpt | Komplett, faktura 9004513543 (20.11.2026), varenr. 1341364, kr 239,20 eks. mva — [`faktura-komplett-9004513543.pdf`](faktura-komplett-9004513543.pdf) |
+| Montert i | [`../testrigg-port/`](../testrigg-port/) (koblingsskjema og bilder) |
 | Datablad | [`datablad.pdf`](datablad.pdf) — Shellys datablad (11 s., april 2026), sha256 `414f932e…` |
 | Brukerveiledning | [`brukerveiledning.pdf`](brukerveiledning.pdf) — flerspråklig, sha256 `22eeb435…` |
 | Kilde på nett | https://kb.shelly.cloud/knowledge-base/shelly-2pm-gen4 |

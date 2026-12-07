@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Montserrat, Arial, sans-serif" font-size="14">
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="30" y="36" font-size="22" font-weight="700">Testrigg port — Shelly 2PM Gen4 i stedet for 433 MHz-mottaker</text>
+  <text x="30" y="60" fill="#555">Kun lavspenningssiden (24 V). 230/400 V-delen i styreboksen røres ikke. Utkast 2026-12-07 — mål og bekreft før kobling.</text>
+
+  <!-- Styrekort -->
+  <rect x="30" y="100" width="230" height="420" rx="6" fill="#eef7ee" stroke="#2e7d32" stroke-width="2"/>
+  <text x="45" y="126" font-weight="700">Styrekort i portmotor</text>
+  <text x="45" y="144" fill="#555" font-size="12">(Ovitor/Windsor, rekkeklemmer)</text>
+  <g font-size="13">
+    <circle cx="260" cy="190" r="6" fill="#fff" stroke="#000"/><text x="45" y="195">24VDC OUTPUT  +</text>
+    <circle cx="260" cy="240" r="6" fill="#fff" stroke="#000"/><text x="45" y="245">24VDC OUTPUT  −</text>
+    <circle cx="260" cy="380" r="6" fill="#fff" stroke="#000"/><text x="45" y="385">OPEN (kommando)</text>
+    <circle cx="260" cy="430" r="6" fill="#fff" stroke="#000"/><text x="45" y="435">Felles (⊥) for OPEN</text>
+    <text x="45" y="480" fill="#555" font-size="12">CLOSE, STOP, PHOTO, SAFETY:</text>
+    <text x="45" y="496" fill="#555" font-size="12">urørt</text>
+  </g>
+
+  <!-- 24 V-skinner -->
+  <line x1="266" y1="190" x2="560" y2="190" stroke="#c62828" stroke-width="3"/>
+  <line x1="266" y1="240" x2="560" y2="240" stroke="#1565c0" stroke-width="3"/>
+  <text x="290" y="182" fill="#c62828" font-size="12">+24 V (var: mottaker brun, nr. 5)</text>
+  <text x="290" y="258" fill="#1565c0" font-size="12">0 V (var: mottaker blå, nr. 6)</text>
+
+  <!-- Shelly -->
+  <rect x="560" y="100" width="200" height="300" rx="6" fill="#f3f3f3" stroke="#000" stroke-width="2"/>
+  <text x="575" y="126" font-weight="700">Shelly 2PM Gen4</text>
+  <text x="575" y="144" fill="#555" font-size="12">S4SW-002P16EU, 24 V⎓-drift</text>
+  <g font-size="13">
+    <circle cx="560" cy="190" r="6" fill="#fff" stroke="#000"/><text x="575" y="195">+  (24 V⎓)</text>
+    <circle cx="560" cy="240" r="6" fill="#fff" stroke="#000"/><text x="575" y="245">Ʇ  (0 V)</text>
+    <circle cx="760" cy="300" r="6" fill="#fff" stroke="#000"/><text x="640" y="305">O1  (+24 V ut)</text>
+    <circle cx="760" cy="350" r="6" fill="#fff" stroke="#999"/><text x="640" y="355" fill="#999">O2  ledig</text>
+    <circle cx="560" cy="300" r="6" fill="#fff" stroke="#999"/><text x="575" y="305" fill="#999">S1</text>
+    <circle cx="560" cy="350" r="6" fill="#fff" stroke="#999"/><text x="575" y="355" fill="#999">S2  ledig</text>
+  </g>
+
+  <!-- Mellomrelé K1 -->
+  <rect x="800" y="420" width="170" height="180" rx="6" fill="#fff8e1" stroke="#ef6c00" stroke-width="2"/>
+  <text x="815" y="446" font-weight="700">K1 mellomrelé</text>
+  <text x="815" y="464" fill="#555" font-size="12">24 V⎓ spole, 1 sluttekontakt</text>
+  <circle cx="880" cy="420" r="6" fill="#fff" stroke="#000"/><text x="890" y="415" font-size="12">A1</text>
+  <circle cx="940" cy="600" r="6" fill="#fff" stroke="#000"/><text x="948" y="595" font-size="12">A2</text>
+  <circle cx="800" cy="510" r="6" fill="#fff" stroke="#000"/><text x="812" y="515" font-size="12">COM (11)</text>
+  <circle cx="800" cy="560" r="6" fill="#fff" stroke="#000"/><text x="812" y="565" font-size="12">NO (14)</text>
+  <rect x="860" y="490" width="80" height="40" fill="none" stroke="#ef6c00"/>
+  <text x="872" y="515" font-size="12" fill="#ef6c00">spole</text>
+
+  <!-- O1 til A1 -->
+  <path d="M766 300 H880 V414" fill="none" stroke="#c62828" stroke-width="2.5"/>
+  <!-- A2 til 0 V -->
+  <path d="M940 606 V625 H520 V240" fill="none" stroke="#1565c0" stroke-width="2.5"/>
+  <circle cx="520" cy="240" r="4" fill="#1565c0"/>
+
+  <!-- Kontakt til OPEN/felles -->
+  <path d="M794 510 H420 V380 H266" fill="none" stroke="#000" stroke-width="2.5"/>
+  <path d="M794 560 H380 V430 H266" fill="none" stroke="#000" stroke-width="2.5"/>
+  <text x="300" y="372" font-size="12">der mottakerens sorte nr. 3 satt</text>
+  <text x="272" y="422" font-size="12">der mottakerens sorte nr. 4 satt</text>
+
+  <!-- S1 magnetkontakt (etappe 2) -->
+  <path d="M480 190 V300 H554" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="480" cy="190" r="4" fill="#999"/>
+  <rect x="440" y="275" width="40" height="18" fill="#fff" stroke="#999"/>
+  <text x="300" y="300" fill="#777" font-size="12">Etappe 2:</text><text x="300" y="316" fill="#777" font-size="12">magnetkontakt</text><text x="300" y="332" fill="#777" font-size="12">+24 V → S1</text>
+
+  <!-- Gammel mottaker -->
+  <rect x="30" y="540" width="230" height="70" rx="6" fill="none" stroke="#999" stroke-dasharray="6 4"/>
+  <text x="42" y="564" fill="#777" font-weight="700">Fjernes: RS433-mottaker</text>
+  <text x="42" y="582" fill="#777" font-size="12">13270040, 433,92 MHz</text>
+  <text x="42" y="598" fill="#777" font-size="12">brun +24 V · blå 0 V · sort 3–4 relé</text>
+</svg>
