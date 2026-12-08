@@ -83,8 +83,9 @@ forenklingene er beslutninger, ikke glemte risikoer.
 - Første admin: `docker exec nokkel nokkel registreringslenke <contactId>
   [contactPersonId]` skriver ut en engangslenke (24 t). Krever at
   personen har rollen `admin` i «Adresse 2».
-- SMS: `SMS_AKTIV=true` i `.env` når GatewayAPI har godkjent hvitelisten.
-  Inntil da viser `/admin` lenken så den kan sendes manuelt.
+- SMS: GatewayAPI, `SMS_AKTIV=true` (hvitelisten for
+  `https://nokkel.kode15.app` godkjent 2026-12-08). `/admin` viser også
+  lenken, i tilfelle SMS-en ikke kommer fram.
 - Offentlig på `https://nokkel.kode15.app` via web-gateway
   (`COOKIE_SECURE=true`). Port 8110 publiseres bare på localhost.
 - Endrende kall krever headeren `X-Nokkel: 1` (CSRF-sperre).
@@ -136,8 +137,8 @@ Test med Jørn, Jørns mobil og én Shelly 2PM Gen4 på «Testrigg port»
 - [x] **Ny bruker** i `/admin`: personen legges inn i Fiken av Jørn;
       `/admin` viser lista og bestiller roller og dørgrupper i «Adresse 2».
 - [x] **Verifisering av mobil:** registreringslenke (engangs, 24 t) gir
-      enhetstoken. Tilbaketrekking i `/admin`. *SMS slås på når
-      GatewayAPI-hvitelisten er godkjent (søkt 2026-12-07).*
+      enhetstoken. Tilbaketrekking i `/admin`. SMS på fra 2026-12-08
+      (GatewayAPI-hvitelisten godkjent).
 - [x] **Dører og porter** i `/admin`: navn, Shelly-adresse, kanal,
       pulslengde, dørgruppe, «Sjekk Shelly». «Testrigg port» lagt inn.
 - [x] **QR-koder:** `/admin/etiketter`, én A6-etikett per dør.
