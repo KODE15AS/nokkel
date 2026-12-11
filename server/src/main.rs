@@ -61,6 +61,17 @@ fn env(navn: &str, standard: &str) -> String {
     std::env::var(navn).ok().filter(|v| !v.is_empty()).unwrap_or_else(|| standard.into())
 }
 
+/// Bitvordr leverer hemmeligheter som filer. `<NAVN>_FIL` peker på fila;
+/// uten den leses `<NAVN>` fra miljøet. En fil som mangler er en feil.
+fn hemmelighet(navn: &str) -> anyhow::Result<String> {
+    match std::env::var(format!("{navn}_FIL")).ok().filter(|v| !v.is_empty()) {
+        Some(sti) => std::fs::read_to_string(&sti)
+            .map(|v| v.trim().to_string())
+            .map_err(|e| anyhow::anyhow!("{navn}_FIL kan ikke leses ({sti}): {e}")),
+        None => Ok(env(navn, "")),
+    }
+}
+
 fn er_slug(s: &str) -> bool {
     !s.is_empty() && s.len() <= 40 && s.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
 }
@@ -413,13 +424,13 @@ fn app_fra_env() -> anyhow::Result<App> {
         db: Mutex::new(db),
         base_url: env("BASE_URL", "https://nokkel.kode15.app").trim_end_matches('/').into(),
         cookie_secure: env("COOKIE_SECURE", "true") != "false",
-        hendelser_token: env("HENDELSER_TOKEN", ""),
+        hendelser_token: hemmelighet("HENDELSER_TOKEN")?,
         rs: regnskapssjef::Regnskapssjef {
             url: env("REGNSKAPSSJEF_API_URL", "http://regnskapssjef:8106").trim_end_matches('/').into(),
-            token: env("REGNSKAPSSJEF_API_TOKEN", ""),
+            token: hemmelighet("REGNSKAPSSJEF_API_TOKEN")?,
         },
         sms: sms::Sms {
-            token: env("GATEWAYAPI_TOKEN", ""),
+            token: hemmelighet("GATEWAYAPI_TOKEN")?,
             avsender: env("SMS_SENDER", "KODE15"),
             aktiv: env("SMS_AKTIV", "false") == "true",
         },

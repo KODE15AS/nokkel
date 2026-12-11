@@ -15,8 +15,11 @@ slik:
 | Offentlig navn og TLS | `web-gateway` | Én Caddy-blokk, ren videresending |
 | DNS | `deploi-dns` | A-post for `nokkel.kode15.app` |
 | Shelly-releer | `enhetsnett` | Direkte RPC fra containeren |
-| SMS | GatewayAPI (`raven-platform/docs/kontoer/gatewayapi.md`) | Egen nøkkel i `.env` |
+| SMS | GatewayAPI (`raven-platform/docs/kontoer/gatewayapi.md`) | Delt nøkkel fra Bitvordr (`shared/gatewayapi`) |
 | Tilsyn | `sikkerhetssjef` | Henter `GET /api/hendelser` |
 
 Behov hos andre drenger meldes som peker i eier-repoet (norm «eksponering»).
-Secrets (Shelly-passord, SMS-nøkkel, sesjonsnøkkel) bor i `.env`, chmod 600.
+Hemmelighetene (GatewayAPI, regnskapssjef-tokenet, hendelser-tokenet) har
+masterkopi i Bitwarden og leveres av Bitvordr som filer til `secrets/`
+(gitignorert, 600). `docker-compose.yml` monterer dem som Compose-secrets.
+Ny verdi: roter i Bitvordr, lever, og start containeren på nytt.

@@ -5,7 +5,16 @@ services:
     container_name: nokkel
     restart: unless-stopped
     user: "1000:1000"
-    env_file: .env # Shelly, GatewayAPI, regnskapssjef-token; aldri i git (.env.example viser formen)
+    env_file: .env # innstillinger; aldri i git (.env.example viser formen)
+    # Hemmelighetene leveres av Bitvordr til secrets/ og leses som filer.
+    environment:
+      GATEWAYAPI_TOKEN_FIL: /run/secrets/gatewayapi_token
+      REGNSKAPSSJEF_API_TOKEN_FIL: /run/secrets/regnskapssjef_token
+      HENDELSER_TOKEN_FIL: /run/secrets/hendelser_token
+    secrets:
+      - gatewayapi_token
+      - regnskapssjef_token
+      - hendelser_token
     ports:
       - "127.0.0.1:8110:8110"    # lokal verifisering
     volumes:
@@ -23,3 +32,11 @@ networks:
   enhetsnett:
     name: enhetsnett
     external: true
+
+secrets:
+  gatewayapi_token:
+    file: ./secrets/gatewayapi/TOKEN-VALUE
+  regnskapssjef_token:
+    file: ./secrets/regnskapssjef-nokkel/TOKEN-VALUE
+  hendelser_token:
+    file: ./secrets/hendelser/TOKEN-VALUE
