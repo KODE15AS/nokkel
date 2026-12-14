@@ -13,7 +13,7 @@ lenker på SMS. Drengr under Sikkerhetssjefen (norm «organisasjon»).
 | Dette repoet på GitHub (privat) | 🌐 Krever innlogging | https://github.com/KODE15AS/nokkel |
 | Webflaten | 🌐 Offentlig | https://nokkel.kode15.app |
 | Admin | 🌐 Offentlig (krever admin-mobil) | https://nokkel.kode15.app/admin |
-| web-gateway (navn, TLS, ruting) | 🌐 Katalog | https://web-gateway.kode15.app |
+| rutr-gateway (navn, TLS, ruting) | 🌐 Katalog | https://rutr-gateway.kode15.app |
 
 🌐 = internett · 🔒 = internt (Tailscale/web-gateway)
 
