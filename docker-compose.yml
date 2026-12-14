@@ -20,7 +20,7 @@ services:
     volumes:
       - ./.data:/data # SQLite: dører, enheter, kopi av personer, hendelser
     networks:
-      drengr-nett: # regnskapssjef:8106 og web-gateway
+      drengr-nett: # rutr-gateway: nokkel.kode15.app inn, regnskapssjef.rutr.kode15.app ut
       enhetsnett: # Shelly-releene på kontor-wifi
     labels:
       raven.project: nokkel

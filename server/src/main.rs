@@ -426,7 +426,7 @@ fn app_fra_env() -> anyhow::Result<App> {
         cookie_secure: env("COOKIE_SECURE", "true") != "false",
         hendelser_token: hemmelighet("HENDELSER_TOKEN")?,
         rs: regnskapssjef::Regnskapssjef {
-            url: env("REGNSKAPSSJEF_API_URL", "http://regnskapssjef:8106").trim_end_matches('/').into(),
+            url: env("REGNSKAPSSJEF_API_URL", "http://regnskapssjef.rutr.kode15.app").trim_end_matches('/').into(),
             token: hemmelighet("REGNSKAPSSJEF_API_TOKEN")?,
         },
         sms: sms::Sms {

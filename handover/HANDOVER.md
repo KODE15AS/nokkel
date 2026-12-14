@@ -74,8 +74,10 @@ forenklingene er beslutninger, ikke glemte risikoer.
 ## Slik kjører det
 
 - `docker compose up -d --build` i repoet. Container `nokkel`, port 8110,
-  nettene `drengr-nett` (regnskapssjef, web-gateway) og `enhetsnett`
-  (Shelly). SQLite i `.data/nokkel.db` (ikke i git).
+  nettene `drengr-nett` (rutr-gateway) og `enhetsnett` (Shelly). SQLite i
+  `.data/nokkel.db` (ikke i git).
+- Person-API-et nås via rutr: `http://regnskapssjef.rutr.kode15.app`
+  (norm «rutr», fra 2026-12-14), aldri på containernavn.
 - `server/` Rust (axum, rusqlite), `ui/` Svelte. Tester: `cargo test` i
   `server/`; kjøres også i Docker-bygget.
 - Synk: hvert femte minutt og etter utført ordre; «Hent nå» i `/admin`.
